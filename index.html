@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Neo 🌿💛</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,255,255,.38) 0 5px, transparent 6px),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,.30) 0 7px, transparent 8px),
+                linear-gradient(135deg, #b9df91, #d9e98b, #f3d878);
+
+            background-size:
+                150px 150px,
+                190px 190px,
+                100% 100%;
+
+            font-family: "Quicksand", sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: #355c3a;
+        }
+
+
+        /* =========================
+           FLOATING BUBBLES
+        ========================= */
+
+        .bubble {
+            position: fixed;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.28);
+
+            border: 2px solid rgba(255,255,255,.42);
+
+            box-shadow:
+                inset 4px 4px 8px rgba(255,255,255,.40),
+                0 8px 20px rgba(65,110,55,.13);
+
+            animation: floatBubble 6s ease-in-out infinite;
+
+            pointer-events: none;
+        }
+
+        .bubble:nth-child(1) {
+            width: 55px;
+            height: 55px;
+            top: 8%;
+            left: 8%;
+        }
+
+        .bubble:nth-child(2) {
+            width: 25px;
+            height: 25px;
+            top: 20%;
+            right: 12%;
+            animation-delay: 1s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 8%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            bottom: 15%;
+            right: 8%;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(5) {
+            width: 18px;
+            height: 18px;
+            top: 45%;
+            left: 3%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatBubble {
+
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(8deg);
+            }
+
+        }
+
+
+        /* =========================
+           NOTEBOOK
+        ========================= */
+
+        .notebook {
+            width: 92%;
+            max-width: 700px;
+            height: 88vh;
+
+            position: relative;
+
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(255,255,255,.13) 0px,
+                    rgba(255,255,255,.13) 1px,
+                    transparent 1px,
+                    transparent 34px
+                ),
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.32),
+                    rgba(255,255,255,.13)
+                );
+
+            border: 2px solid rgba(255,255,255,.55);
+
+            border-radius: 38px;
+
+            box-shadow:
+                0 25px 70px rgba(55,100,55,.28),
+                inset 0 0 40px rgba(255,255,255,.15);
+
+            backdrop-filter: blur(10px);
+
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        /* =========================
+           SPIRAL
+        ========================= */
+
+        .spiral {
+            position: absolute;
+
+            left: 12px;
+            top: 8%;
+            bottom: 8%;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        .spiral span {
+            width: 20px;
+            height: 20px;
+
+            border: 3px solid #ffffff;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 2px 5px rgba(45,90,50,.20);
+        }
+
+
+        /* =========================
+           SLIDES
+        ========================= */
+
+        .slide {
+            width: 84%;
+            max-height: 80%;
+
+            display: none;
+
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            animation: slideIn .65s ease;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+
+        /* =========================
+           HANDWRITTEN
+        ========================= */
+
+        h1,
+        h2,
+        .handwritten {
+            font-family: "Patrick Hand", cursive;
+        }
+
+        h1 {
+            font-size: clamp(3.2rem, 9vw, 5rem);
+
+            color: #ffffff;
+
+            text-shadow:
+                3px 3px 0 #6c9c55,
+                0 5px 15px rgba(55,90,45,.25);
+
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 6vw, 3rem);
+
+            color: #ffffff;
+
+            text-shadow:
+                2px 2px 0 #7a9f54;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================
+           NATURE DOODLES
+        ========================= */
+
+        .doodle {
+            position: absolute;
+
+            font-size: 2.1rem;
+
+            opacity: .78;
+
+            animation: doodleFloat 4s ease-in-out infinite;
+
+            pointer-events: none;
+        }
+
+        .doodle.one {
+            top: 7%;
+            right: 8%;
+            transform: rotate(15deg);
+        }
+
+        .doodle.two {
+            bottom: 8%;
+            right: 12%;
+            transform: rotate(-15deg);
+        }
+
+        .doodle.three {
+            top: 15%;
+            left: 9%;
+        }
+
+        .doodle.four {
+            bottom: 14%;
+            left: 9%;
+        }
+
+        .doodle.five {
+            top: 45%;
+            right: 5%;
+        }
+
+        @keyframes doodleFloat {
+
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(8deg);
+            }
+
+        }
+
+
+        /* =========================
+           BUBBLE TEXT
+        ========================= */
+
+        .speech {
+            position: relative;
+
+            background: rgba(255,255,245,.91);
+
+            border-radius: 35px;
+
+            padding: 28px 30px;
+
+            margin: 12px 0;
+
+            max-width: 570px;
+
+            box-shadow:
+                0 12px 30px rgba(60,100,50,.15),
+                inset 0 2px 0 rgba(255,255,255,.85);
+
+            border: 2px solid rgba(255,255,255,.80);
+
+            font-size: clamp(1.15rem, 3vw, 1.4rem);
+
+            line-height: 1.7;
+
+            color: #3d6442;
+
+            animation: bubblePop .6s ease;
+        }
+
+        .speech::after {
+
+            content: "";
+
+            position: absolute;
+
+            bottom: -13px;
+            left: 25%;
+
+            width: 25px;
+            height: 25px;
+
+            background: rgba(255,255,245,.91);
+
+            transform: rotate(45deg);
+
+            border-right:
+                2px solid rgba(255,255,255,.80);
+
+            border-bottom:
+                2px solid rgba(255,255,255,.80);
+        }
+
+        @keyframes bubblePop {
+
+            from {
+                opacity: 0;
+                transform: scale(.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* =========================
+           HIGHLIGHT
+        ========================= */
+
+        .highlight {
+            color: #6f9d3f;
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           LEAF NEXT BUTTON
+        ========================= */
+
+        .next {
+
+            margin-top: 30px;
+
+            border: none;
+
+            width: 105px;
+            height: 65px;
+
+            border-radius: 55% 15% 55% 15%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff9c7,
+                    #d9e98b
+                );
+
+            color: #4f783f;
+
+            font-family: "Patrick Hand", cursive;
+
+            font-size: 1.35rem;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 20px rgba(65,100,45,.20);
+
+            transition: .25s;
+
+            transform: rotate(-8deg);
+
+            animation: leafFloat 3s ease-in-out infinite;
+        }
+
+        .next:hover {
+
+            transform:
+                rotate(-3deg)
+                translateY(-4px)
+                scale(1.08);
+
+            box-shadow:
+                0 12px 28px rgba(55,95,40,.30);
+        }
+
+        .next::before {
+            content: "🍃";
+            display: block;
+            font-size: 1rem;
+            margin-bottom: -5px;
+        }
+
+        @keyframes leafFloat {
+
+            0%, 100% {
+                transform:
+                    rotate(-8deg)
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    rotate(-2deg)
+                    translateY(-6px);
+            }
+
+        }
+
+
+        /* =========================
+           FINAL SPARKLES
+        ========================= */
+
+        .sparkles {
+
+            font-size: 1.7rem;
+
+            margin-top: 15px;
+
+            letter-spacing: 8px;
+
+            animation: sparkleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkleFloat {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+
+        }
+
+
+        /* =========================
+           PAGE NUMBER
+        ========================= */
+
+        .page-number {
+
+            position: absolute;
+
+            bottom: 18px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            color: rgba(255,255,255,.82);
+
+            font-size: .85rem;
+        }
+
+
+        /* =========================
+           CONFETTI
+        ========================= */
+
+        .confetti {
+
+            position: fixed;
+
+            top: -50px;
+
+            z-index: 100;
+
+            pointer-events: none;
+
+            animation:
+                fall 3.5s linear forwards,
+                spin 1s linear infinite;
+
+            opacity: 0;
+        }
+
+        @keyframes fall {
+
+            0% {
+                top: -50px;
+                opacity: 1;
+            }
+
+            100% {
+                top: 110vh;
+                opacity: 0;
+            }
+
+        }
+
+        @keyframes spin {
+
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 600px) {
+
+            .notebook {
+                width: 94%;
+                height: 90vh;
+                border-radius: 30px;
+            }
+
+            .slide {
+                width: 82%;
+            }
+
+            .speech {
+                padding: 22px;
+            }
+
+            .next {
+                width: 95px;
+                height: 60px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- FLOATING BUBBLES -->
+
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+
+    <!-- NOTEBOOK -->
+
+    <main class="notebook">
+
+
+        <!-- SPIRAL -->
+
+        <div class="spiral">
+
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+
+        <!-- NATURE DOODLES -->
+
+        <div class="doodle one">🌼</div>
+        <div class="doodle two">🌿</div>
+        <div class="doodle three">🦋</div>
+        <div class="doodle four">🌱</div>
+        <div class="doodle five">✨</div>
+
+
+
+        <!-- =========================
+             SLIDE 1
+        ========================== -->
+
+        <section class="slide active">
+
+            <h1>Hey Neo... 🌿</h1>
+
+            <div class="speech handwritten">
+
+                I've been thinking about you
+                a lot lately. 💛
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 2
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                I know the past couple of weeks
+                and months have been
+
+                <span class="highlight">
+                    really busy.
+                </span>
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 3
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech handwritten">
+
+                And I know...
+
+                <br><br>
+
+                I haven't been checking in
+                as much as I would've liked to.
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 4
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech handwritten">
+
+                But...
+
+                <br><br>
+
+                <span class="highlight">
+                    I haven't forgotten about you.
+                </span>
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 5
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                You've genuinely been
+
+                <span class="highlight">
+                    on my heart,
+                </span>
+
+                <br><br>
+
+                and I've been praying for you.
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 6
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech handwritten">
+
+                I really hope you're doing okay...
+
+                <br><br>
+
+                with school,
+
+                <br>
+
+                with life,
+
+                <br>
+
+                with everything. 🤍
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 7
+        ========================== -->
+
+        <section class="slide">
+
+            <h2>A little something new 🌼</h2>
+
+            <div class="speech">
+
+                I wanted to start being a little more
+
+                <span class="highlight">
+                    intentional
+                </span>
+
+                about checking in on you.
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 8
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                So from tomorrow...
+
+                <br><br>
+
+                I'll be sending you
+
+                <br>
+
+                <span class="highlight">
+                    TWO little things each day.
+                </span>
+
+            </div>
+
+            <div class="speech handwritten">
+
+                🌞 One in the morning
+
+                <br>
+
+                🌙 One in the evening
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 9
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                Nothing overwhelming.
+
+                <br>
+
+                Nothing complicated.
+
+                <br><br>
+
+                😂 Promise.
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 10
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                Just little moments for you to...
+
+                <br><br>
+
+                pause,
+
+                <br>
+
+                check in with yourself,
+
+                <br>
+
+                encourage yourself,
+
+                <br>
+
+                pray,
+
+                <br>
+
+                reflect...
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 11
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech handwritten">
+
+                And remember...
+
+                <br><br>
+
+                <span class="highlight">
+                    You are loved.
+                </span>
+
+                <br>
+
+                <span class="highlight">
+                    You are seen.
+                </span>
+
+                <br>
+
+                <span class="highlight">
+                    You matter.
+                </span>
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 12
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                Sometimes it'll be
+                a little encouragement.
+
+            </div>
+
+            <div class="speech">
+
+                Sometimes a question.
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 13
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                Sometimes a tiny challenge
+                for the day.
+
+            </div>
+
+            <div class="speech handwritten">
+
+                And sometimes...
+
+                <br><br>
+
+                something completely random 😂
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 14
+        ========================== -->
+
+        <section class="slide">
+
+            <h2>You can talk to me too 🤍</h2>
+
+            <div class="speech">
+
+                If there's ever something
+                you're comfortable sharing with me,
+
+                <br><br>
+
+                <span class="highlight">
+                    you can.
+                </span>
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 15
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                It doesn't have to be
+                a whole essay.
+
+                <br><br>
+
+                It doesn't have to be
+                something super deep.
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 16
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech handwritten">
+
+                Even something as simple as...
+
+                <br><br>
+
+                <span class="highlight">
+                    "I'm stressed about my test."
+                </span>
+
+                <br><br>
+
+                or
+
+                <br><br>
+
+                <span class="highlight">
+                    "Today was rough."
+                </span>
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 17
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech">
+
+                I just want to know
+                how to pray for you...
+
+                <br><br>
+
+                and how I can better
+
+                <span class="highlight">
+                    support you.
+                </span>
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 18
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech handwritten">
+
+                My door is always open.
+
+                <br><br>
+
+                And more importantly...
+
+                <br><br>
+
+                <span class="highlight">
+                    God's door is always open.
+                </span>
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 19
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech handwritten">
+
+                So yeah...
+
+                <br><br>
+
+                Consider this me officially saying:
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 20
+        ========================== -->
+
+        <section class="slide">
+
+            <div class="speech handwritten">
+
+                <span class="highlight">
+                    I see you.
+                </span>
+
+                <br><br>
+
+                I'm thinking about you.
+
+                <br><br>
+
+                And I'm rooting for you. 💛
+
+            </div>
+
+            <button class="next" onclick="nextSlide()">
+                NEXT
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             SLIDE 21
+        ========================== -->
+
+        <section class="slide">
+
+            <h2>Starting tomorrow. 🌼</h2>
+
+            <div class="speech handwritten">
+
+                A little morning moment.
+
+                <br><br>
+
+                A little evening moment.
+
+                <br><br>
+
+                Just for you. 💛
+
+            </div>
+
+            <div class="sparkles">
+                🌿 🌼 🦋 ✨ 🌱 ✨ 🦋 🌼 🌿
+            </div>
+
+            <p
+                class="handwritten"
+                style="font-size: 2rem; margin-top: 25px;">
+
+                Love, Kamo 💛
+
+            </p>
+
+        </section>
+
+
+
+        <div class="page-number" id="pageNumber">
+            1 / 21
+        </div>
+
+    </main>
+
+
+
+    <script>
+
+        let currentSlide = 0;
+
+        const slides =
+            document.querySelectorAll(".slide");
+
+        const pageNumber =
+            document.getElementById("pageNumber");
+
+
+        function nextSlide() {
+
+            if (currentSlide < slides.length - 1) {
+
+                slides[currentSlide]
+                    .classList
+                    .remove("active");
+
+                currentSlide++;
+
+                slides[currentSlide]
+                    .classList
+                    .add("active");
+
+                pageNumber.textContent =
+                    `${currentSlide + 1} / ${slides.length}`;
+
+            }
+
+            else {
+
+                createNatureConfetti();
+
+            }
+
+        }
+
+
+
+        /* =========================
+           NATURE CONFETTI
+        ========================= */
+
+        function createNatureConfetti() {
+
+            const pieces = [
+                "🌿",
+                "🍃",
+                "🌱",
+                "🌼",
+                "🌻",
+                "🌸",
+                "🦋",
+                "💛",
+                "✨",
+                "🫧"
+            ];
+
+
+            for (let i = 0; i < 55; i++) {
+
+                const confetti =
+                    document.createElement("div");
+
+                confetti.classList.add("confetti");
+
+                confetti.textContent =
+                    pieces[
+                        Math.floor(
+                            Math.random() * pieces.length
+                        )
+                    ];
+
+                confetti.style.left =
+                    Math.random() * 100 + "vw";
+
+                confetti.style.fontSize =
+                    (Math.random() * 1.5 + 1) + "rem";
+
+                confetti.style.animationDelay =
+                    Math.random() * 1.5 + "s";
+
+                confetti.style.animationDuration =
+                    (Math.random() * 2 + 3) + "s";
+
+                document.body.appendChild(confetti);
+
+
+                setTimeout(() => {
+
+                    confetti.remove();
+
+                }, 6000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
